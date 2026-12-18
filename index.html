@@ -51,7 +51,7 @@ main{padding-top:0;padding-bottom:50px}
 .subject .detail{font-size:14px;margin:0 0 19px;color:#4f676b}
 .subject .status{display:flex;justify-content:space-between;align-items:center;gap:6px;padding-top:13px;border-top:1px solid var(--line);color:#708386;font-size:13px;font-weight:650;margin-top:auto}
 .subject.active .status{color:var(--accent);font-weight:800}
-.subject .arrow{font-size:20px}
+.subject .arrow{font-size:20px}.semester-start{display:block;min-height:44px;padding:10px 9px;border-radius:8px;background:var(--soft);color:var(--accent);text-decoration:none}.semester-start:hover,.semester-start:focus-visible{outline:2px solid var(--accent)}
 .subject.inactive{background:#fbfcfc}
 .note{margin-top:22px;font-size:13px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:12px}
@@ -125,7 +125,7 @@ const COURSES = {
   "elementary-3-biology": { title: "생명의 모습과 한살이 LAB", detail: "동물·식물의 생활, 생물의 한살이, 건강한 생활", href: "elementary_3_biology.html" },
   "elementary-3-chemistry": { title: "물체와 물질 LAB", detail: "2학기 · 재료의 성질과 물질의 상태", href: "elementary_3_chemistry.html" },
   "elementary-3-physics": { title: "힘과 소리 LAB", detail: "1·2학기 · 힘과 우리 생활, 소리의 성질", href: "elementary_3_physics.html" },
-  "middle-3-physics": { title: "에너지 LAB", detail: "2학기 · 역학적 에너지와 전기 에너지", href: "middle_3_physics.html" }
+  "middle-3-physics": { title: "운동과 에너지 LAB", detail: "1·2학기 · 운동과 에너지 / 에너지 전환 심화 · 26차시", href: "middle_3_physics.html", sem1: "middle_3_physics_sem1.html" }
 };
 const SUBJECTS = [
   {key:"physics",name:"물리",en:"PHYSICS",symbol:"⚛"},
@@ -152,12 +152,12 @@ function render(){
   let count=0;
   for(const subject of SUBJECTS){
     const course=COURSES[school+"-"+grade+"-"+subject.key];
-    const card=make(course?"a":"article","subject "+subject.key+" "+(course?"active":"inactive"));
-    if(course){count++;card.href=course.href;card.setAttribute("aria-label",subject.name+" "+course.title+" 수업 열기");}
+    const card=make(course&&!course.sem1?"a":"article","subject "+subject.key+" "+(course?"active":"inactive"));
+    if(course){count++;if(!course.sem1){card.href=course.href;card.setAttribute("aria-label",subject.name+" "+course.title+" 수업 열기");}}
     const symbol=make("div","symbol",subject.symbol);symbol.setAttribute("aria-hidden","true");card.append(symbol);
     card.append(make("h3","",subject.name),make("p","en",subject.en), make("p","detail",course?course.title+" · "+course.detail:"아직 등록된 수업이 없습니다."));
-    const status=make("div","status");status.append(make("span","",course?"수업 시작하기":"준비 중"));
-    if(course){const arrow=make("span","arrow","→");arrow.setAttribute("aria-hidden","true");status.append(arrow);}
+    const status=make("div","status");if(course?.sem1){status.style.flexDirection="column";status.style.alignItems="stretch";const first=make("a","semester-start","1학기 · 운동과 에너지 →");first.href=course.sem1;const second=make("a","semester-start","2학기 · 에너지 전환 심화 →");second.href=course.href;status.append(first,second);}else{status.append(make("span","",course?"수업 시작하기":"준비 중"));}
+    if(course&&!course.sem1){const arrow=make("span","arrow","→");arrow.setAttribute("aria-hidden","true");status.append(arrow);}
     card.append(status);container.append(card);
   }
   document.getElementById("course-count").textContent="등록 자료 "+count+"개";
