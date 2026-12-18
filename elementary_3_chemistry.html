@@ -7,8 +7,21 @@
 @media(max-width:440px){.top{padding:13px}.tabs button{font-size:13px;padding:8px}.panel h2{font-size:20px}.record{font-size:12px}.record th,.record td{padding:5px}.progress{min-width:105px}.tools button{font-size:12px}}
 @media print{.top,.side,.tabs,.actions,.tools,.options,button{display:none!important}.layout{display:block}.panel,.heading{border:0}.labscene{break-inside:avoid}body{background:white}textarea{min-height:80px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
-<body>
+</style><style id="science-study-quick-nav-style">
+/* Floating course navigation: self-contained, offline-compatible. */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+#science-study-page-start{display:block;height:0;overflow:hidden}
+#science-study-quick-nav{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;align-items:center;gap:7px;padding:6px;border:1px solid #b8d4d3;border-radius:15px;background:#fff;box-shadow:0 4px 18px #173b4533;font-family:system-ui,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.2;color:#173b45}
+#science-study-quick-nav a{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:15px;font-weight:750;white-space:nowrap;min-height:46px;padding:0 15px;border-radius:10px;color:#173b45;background:#edf5f4;border:1px solid #cbdedc;touch-action:manipulation}
+#science-study-quick-nav a:first-child{color:#fff;background:#176967;border-color:#176967}
+#science-study-quick-nav a:hover{filter:brightness(.94)}
+#science-study-quick-nav a:focus-visible{outline:3px solid #e4a831;outline-offset:2px}
+#science-study-quick-nav .ss-nav-icon{font-size:19px;line-height:1;display:inline-block}
+@media(max-width:600px){#science-study-quick-nav{right:max(10px,env(safe-area-inset-right,0px));left:max(10px,env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:8px}#science-study-quick-nav a{flex:1;min-width:0;padding:0 7px;min-height:48px}}
+@media print{#science-study-quick-nav,#science-study-page-start{display:none!important}body{padding-bottom:0!important}}
+</style>
+</head>
+<body><span id="science-study-page-start" aria-hidden="true"></span>
 <header class="top"><div><a href="index.html?school=elementary&grade=3">← Science Study</a><small>초등학교 3학년 · 화학 탐구실</small></div><div class="tools"><div class="progress"><span id="progressText"></span><div class="track"><i id="progressBar"></i></div></div><button id="printBtn">인쇄</button><button id="resetBtn">초기화</button></div></header>
 <div class="layout"><nav class="side" id="nav" aria-label="차시 목록"></nav><main class="main"><header class="heading"><div class="tag" id="lessonMeta"></div><h1 id="lessonTitle"></h1><p id="hook"></p></header><nav class="tabs" aria-label="학습 단계"><button data-stage="0">1. 개념 배우기</button><button data-stage="1">2. 가상 실험</button><button data-stage="2">3. 확인 문제</button></nav><div id="content"></div><footer>2022 개정 과학과 교육과정 연계 · 모형 수치는 탐구용 가상 데이터입니다.</footer></main></div>
 <script>const Q=(q,a,b,c,d,e)=>({q,o:[a,b,c,d],a,e});
@@ -133,4 +146,8 @@ document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>go(Number(b.d
 $("printBtn").onclick=()=>window.print();
 $("resetBtn").onclick=()=>{if(confirm("이 초3 화학 자료의 학습 기록만 모두 초기화할까요?")){state=empty();save();index=0;stage=0;choice=1;render()}};
 render();
-</script></body></html>
+</script><nav id="science-study-quick-nav" aria-label="빠른 이동"><a href="index.html?school=elementary&amp;grade=3" aria-label="홈: 현재 학년 과학 학습관으로"><span aria-hidden="true" class="ss-nav-icon">⌂</span>홈</a><a href="#science-study-page-start" id="science-study-back-to-top" aria-label="페이지 맨 위로 이동"><span aria-hidden="true" class="ss-nav-icon">↑</span>맨 위로</a></nav>
+<script id="science-study-quick-nav-script">
+(function(){var topLink=document.getElementById("science-study-back-to-top");if(!topLink)return;topLink.addEventListener("click",function(event){event.preventDefault();var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,left:0,behavior:reduced?"instant":"smooth"});});})();
+</script>
+</body></html>
