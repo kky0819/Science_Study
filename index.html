@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
 <nav class="breadcrumb" aria-label="현재 학습 경로"><span>학습관</span><span aria-hidden="true">›</span><span id="crumb-school">중학교</span><span aria-hidden="true">›</span><strong id="crumb-grade">3학년</strong></nav>
 <div class="section-head"><h2 id="section-title">중학교 3학년</h2><p id="course-count" role="status">등록 자료 1개</p></div>
 <section class="subjects" id="subjects" aria-labelledby="section-title"></section>
-<p class="note">등록된 자료는 바로 열 수 있으며, 나머지 영역은 자료가 준비되면 이용할 수 있습니다.</p>
+<p class="note" id="overallCount" role="status"></p><p class="note">등록된 자료는 바로 열 수 있으며, 나머지 영역은 자료가 준비되면 이용할 수 있습니다.</p>
 <noscript><p>현재 등록된 수업 자료: <a href="middle_3_physics.html">중학교 3학년 물리 실험실 열기</a></p></noscript>
 </main>
 <footer><div class="wrap">Science Study · 과학 탐구실</div></footer>
@@ -86,6 +86,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);fo
    예: "high-2-chemistry": { title: "화학 반응", detail: "화학 반응 탐구", href: "high_2_chemistry.html" },
 */
 const COURSES = {
+  "elementary-3-physics": { title: "힘과 소리 LAB", detail: "1·2학기 · 힘과 우리 생활, 소리의 성질", href: "elementary_3_physics.html" },
   "middle-3-physics": { title: "에너지 LAB", detail: "2학기 · 역학적 에너지와 전기 에너지", href: "middle_3_physics.html" }
 };
 const SUBJECTS = [
@@ -96,7 +97,7 @@ const SUBJECTS = [
 ];
 const SCHOOL_NAMES = {elementary:"초등학교",middle:"중학교",high:"고등학교"};
 const GRADES={elementary:[3,4,5,6],middle:[1,2,3],high:[1,2,3]};
-let school = "middle", grade = 3;
+let school = "elementary", grade = 3;
 const query = new URLSearchParams(location.search);
 if(Object.hasOwn(SCHOOL_NAMES,query.get("school"))) school=query.get("school");
 if(GRADES[school].includes(Number(query.get("grade")))) grade=Number(query.get("grade"));
@@ -122,6 +123,7 @@ function render(){
     card.append(status);container.append(card);
   }
   document.getElementById("course-count").textContent="등록 자료 "+count+"개";
+  document.getElementById("overallCount").textContent="전체 학습관 자료 등록 현황: "+Object.keys(COURSES).length+" / 40개 영역";
 }
 function select(){render();try{const u=new URL(location.href);u.searchParams.set("school",school);u.searchParams.set("grade",grade);history.replaceState(null,"",u);}catch(e){}}
 document.querySelectorAll("[data-school]").forEach(b=>b.addEventListener("click",()=>{school=b.dataset.school;if(!GRADES[school].includes(grade))grade=GRADES[school][0];select()}));
