@@ -11,9 +11,8 @@
 @media print{.mainhead,.stage,.totalfoot,.navfoot,.modal,.toast,.scenechips,.secbar button,.activity button,.flashcard button{display:none!important}.layout{display:block;height:auto}.panel{overflow:visible;padding:0;background:#fff}.question,.section,.activity,.myth{break-inside:avoid}.panel{font-size:11pt}.choice{border-color:#aaa}.goaloverlay{display:none}}
 </style>
 <style id="science-study-quick-nav-style">
-/* Floating course navigation: self-contained, offline-compatible. */
+/* Floating hierarchical course navigation: self-contained, offline-compatible. */
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-#science-study-page-start{display:block;height:0;overflow:hidden}
 #science-study-quick-nav{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:19;display:flex;align-items:center;gap:7px;padding:6px;border:1px solid #b8d4d3;border-radius:15px;background:#fff;box-shadow:0 4px 18px #173b4533;font-family:system-ui,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.2;color:#173b45}
 #science-study-quick-nav a{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:15px;font-weight:750;white-space:nowrap;min-height:46px;padding:0 15px;border-radius:10px;color:#173b45;background:#edf5f4;border:1px solid #cbdedc;touch-action:manipulation}
 #science-study-quick-nav a:first-child{color:#fff;background:#176967;border-color:#176967}
@@ -21,9 +20,9 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 #science-study-quick-nav a:focus-visible{outline:3px solid #e4a831;outline-offset:2px}
 #science-study-quick-nav .ss-nav-icon{font-size:19px;line-height:1;display:inline-block}
 @media(max-width:600px){#science-study-quick-nav{right:max(10px,env(safe-area-inset-right,0px));left:max(10px,env(safe-area-inset-left,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:8px}#science-study-quick-nav a{flex:1;min-width:0;padding:0 7px;min-height:48px}}
-@media print{#science-study-quick-nav,#science-study-page-start{display:none!important}body{padding-bottom:0!important}}
+@media print{#science-study-quick-nav{display:none!important}body{padding-bottom:0!important}}
 </style>
-</head><body><span id="science-study-page-start" aria-hidden="true"></span>
+</head><body>
 <header class="mainhead" id="head">
 <div class="headtop"><div class="brand"><div class="logo" aria-hidden="true">⚡ E·LAB</div><div><h1>에너지 실험실</h1><small>중3 과학 2학기 연계·심화 · 에너지 전환과 보존 · 16차시</small></div></div>
 <div class="toptools"><div class="progressbox" title="이 차시의 푼 문제"><span id="progressText">푼 문제 0/13</span><span class="tinyprogress"><i id="progressFill" style="width:0%"></i></span></div><button id="resetLesson">다시 풀기</button><button id="goalBtn">학습 목표</button><button id="fontBtn">글자 100%</button><button id="soundBtn">소리 끔</button><button id="teacherBtn">교사용</button><button id="hubBtn" class="primary">학기 허브</button></div></div>
@@ -601,9 +600,6 @@ window.addEventListener('resize',resizeLayout);if(window.ResizeObserver){new Res
 openLesson(current,true);if(!canSave)notifyToast('이 브라우저는 자동 저장이 제한됩니다. 학기 허브에서 진도 백업을 이용하세요.');raf=requestAnimationFrame(frame);
 
 </script>
-<nav id="science-study-quick-nav" aria-label="빠른 이동"><a href="index.html?school=middle&amp;grade=3" aria-label="홈: 현재 학년 과학 학습관으로"><span aria-hidden="true" class="ss-nav-icon">⌂</span>홈</a><a href="#science-study-page-start" id="science-study-back-to-top" aria-label="페이지 맨 위로 이동"><span aria-hidden="true" class="ss-nav-icon">↑</span>맨 위로</a></nav>
-<script id="science-study-quick-nav-script">
-(function(){var topLink=document.getElementById("science-study-back-to-top");if(!topLink)return;topLink.addEventListener("click",function(event){event.preventDefault();var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,left:0,behavior:reduced?"instant":"smooth"});});})();
-</script>
+<nav id="science-study-quick-nav" aria-label="메뉴 이동"><a href="index.html" aria-label="홈: 전체 과학 학습관으로"><span aria-hidden="true" class="ss-nav-icon">⌂</span>홈</a><a href="index.html?school=middle&amp;grade=3" aria-label="상위 메뉴: 현재 학년 과목 선택"><span aria-hidden="true" class="ss-nav-icon">↑</span>상위 메뉴</a></nav>
 </body>
 </html>
